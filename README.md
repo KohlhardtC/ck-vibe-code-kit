@@ -4,7 +4,7 @@ A reusable process for building software with AI coding agents, so the result st
 
 "Vibe coding" here means building software mostly by directing an AI agent in plain language. The kit doesn't try to slow that down. It adds the few checkpoints that keep a project from turning into code nobody understands.
 
-**Status:** v0.1. This README is the only file so far. The rest of the process gets written one file at a time (see [Roadmap](#roadmap)).
+**Status:** v0.2. This README holds the overview and the rules, and `templates/` holds the files a project starts with. The rest of the process gets written one file at a time (see [Roadmap](#roadmap)).
 
 ## Why this exists
 
@@ -91,20 +91,24 @@ Going over a budget isn't forbidden. It's a signal to stop and ask whether the d
 
 ## How it's enforced
 
-- **Agent instructions.** Each project's `AGENTS.md` points the agent at these rules and the project's docs, so every session starts with them. For tools that look for a different file (Claude Code reads `CLAUDE.md`), add a one-line pointer to `AGENTS.md`.
+- **Rules inside every project.** Each project's `AGENTS.md` contains the rules themselves, copied from this README, so every agent session starts with them in any tool or environment. A pointer to the kit isn't enough: cloud sessions and other tools often can't open files outside the project. A one-line `CLAUDE.md` containing `@AGENTS.md` covers Claude Code sessions that don't read `AGENTS.md` directly.
 - **Owner gates.** The approvals in [The process](#the-process). No gate, no next step.
-- **Automated checks (later).** Scripts or hooks that check budgets and run tests before each commit.
+- **Automated checks (later).** Instruction files guide the agent but can't stop it. Scripts and hooks can: check budgets, run tests before each commit, block risky commands outright.
 
-A project can tighten budgets or adjust SHOULD rules in its own docs. MUST rules change only by changing the kit, or with the owner's explicit OK for one specific case.
+A project can tighten budgets or adjust SHOULD rules in its own docs. MUST rules change only by changing the kit, or with the owner's explicit OK for one specific case, recorded in the project's `docs/decisions.md`.
 
 ## Using the kit on a project
 
 1. Put the project in git, and commit, before the agent writes anything.
-2. Add an `AGENTS.md` and note which kit version the project follows, so the rules don't shift mid-project.
-3. Keep the project's docs in `docs/`: `brief.md`, `design.md`, `slices.md`, `decisions.md`.
-4. Work through [The process](#the-process), starting with the brief.
+2. Copy this kit (everything except `.git`) into the project's `docs/kit/`. It's a pinned copy, so the rules don't shift mid-project; never edit it there.
+3. Create `AGENTS.md` from `templates/AGENTS.template.md`: paste the [Rules](#rules) section into the marked block, fill in every `{{…}}`, and keep the file under 200 lines.
+4. Copy `templates/CLAUDE.template.md` to `CLAUDE.md`, next to `AGENTS.md`.
+5. Commit, with a message like "Adopt ck-vibe-code-kit v0.2".
+6. Work through [The process](#the-process), starting with the brief. The project's docs live in `docs/`: `brief.md`, `design.md`, `slices.md`, `decisions.md`.
 
-Templates for these files are on the roadmap.
+**Upgrading:** re-copy `docs/kit/` and the Rules block, update the version line in `AGENTS.md`, and commit with what changed.
+
+Templates for the brief, design, slices and decisions docs are on the roadmap.
 
 ## Roadmap
 
@@ -112,7 +116,7 @@ Each file gets written when a real project needs it, then refined from how it we
 
 | File | Covers | Status |
 |---|---|---|
-| `README.md` | Overview, rules, budgets | v0.1 |
+| `README.md` | Overview, rules, budgets, installing the kit | v0.2 |
 | `process/00-existing-code.md` | Starting from a messy codebase: snapshot it, keep what's worth keeping, rewrite in slices | Planned |
 | `process/01-brief.md` | Writing the brief | Planned |
 | `process/02-design.md` | The one-page design | Planned |
@@ -121,8 +125,10 @@ Each file gets written when a real project needs it, then refined from how it we
 | `process/05-debugging.md` | Hypothesis-driven debugging | Planned |
 | `process/06-review-prune.md` | Slice review, budgets, deletion | Planned |
 | `process/07-retro.md` | Improving the kit | Planned |
-| `templates/` | `AGENTS.md`, brief, design, slices, decisions | Planned |
-| `CHANGELOG.md` | Kit versions and why each one changed | Planned |
+| `templates/AGENTS.template.md` | Each project's agent instructions: session start, rules, project details | v0.2 |
+| `templates/CLAUDE.template.md` | One line so Claude Code loads `AGENTS.md` | v0.2 |
+| `templates/` (more) | Brief, design, slices, decisions | Planned |
+| `CHANGELOG.md` | Kit versions and why each one changed | v0.2 |
 
 ## Improving the kit
 
