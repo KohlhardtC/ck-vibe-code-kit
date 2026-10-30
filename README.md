@@ -43,6 +43,21 @@ The owner must be able to explain every module: what it does, why it exists and 
 
 Scale the paperwork to the job. For a small tool, the brief and design can be a paragraph each; the gates still apply.
 
+## Choosing models and agents
+
+Planning needs the deepest reasoning; most coding needs speed. Each kind of work gets a tier:
+
+| Tier | Use it for | In Claude Code today |
+|---|---|---|
+| **Top** | Brief, design, slice plan, diagnosing bugs, reviews, retros | Model `best` (Fable 5.1 where available, otherwise Opus 5.5), effort `high` |
+| **Fast** | Writing code, writing and running tests, mechanical edits | Model `sonnet` (Sonnet 5.5), effort `medium` |
+
+- **Effort:** raise it for a problem that stays stuck, not by default. Max effort is slow, and Claude Code's docs warn it can overthink.
+- **Sessions:** with a fresh session per slice, pick the tier when you start one (`/model`, `/effort`). A session that plans and then builds can use `opusplan`, which runs Opus in plan mode and Sonnet once it starts executing.
+- **Subagents:** spawn one only for independent work that can run in parallel, a review that shouldn't see the author's reasoning, or a survey of many files when only the conclusion matters. Give it a full brief, set its tier (`model` and `effort` in its definition), and check what it returns before acting on it.
+
+The aliases follow new model releases, so the table rarely needs updating. When it does, note it in `CHANGELOG.md`.
+
 ## Rules
 
 **MUST** is a hard rule: the agent stops and asks before breaking it. **SHOULD** is the default: deviate only with a stated reason. Each rule names the failure it prevents.
@@ -75,6 +90,11 @@ Scale the paperwork to the job. For a small tool, the brief and design can be a 
 
 13. **SHOULD** keep project docs short and current: brief, design, slice plan, decisions, hardware facts. A running diary is not a doc. *Prevents: knowledge buried where nobody can act on it.*
 14. **SHOULD** start a fresh agent session for each slice. The docs are the memory, not the chat. *Prevents: stale assumptions carried through long sessions.*
+
+### Models and agents
+
+15. **SHOULD** match the model to the work, for the session and for every subagent: the top tier for planning, diagnosis and review, the fast tier for writing and testing code (see "Choosing models and agents" in the kit README). If the session's model doesn't fit the work, say so. *Prevents: slow, costly sessions for routine coding, and shallow plans from a model picked for speed.*
+16. **SHOULD** spawn a subagent only for independent parallel work, a fresh-eyes review, or a survey whose conclusion is all that's needed. Brief it fully and check its results before acting on them. *Prevents: duplicated work, missing context, and confident mistakes nobody checked.*
 
 ## Budgets
 
@@ -116,7 +136,7 @@ Each file gets written when a real project needs it, then refined from how it we
 
 | File | Covers | Status |
 |---|---|---|
-| `README.md` | Overview, rules, budgets, installing the kit | v0.2 |
+| `README.md` | Overview, models, rules, budgets, installing the kit | v0.2 |
 | `process/00-existing-code.md` | Starting from a messy codebase: snapshot it, keep what's worth keeping, rewrite in slices | Planned |
 | `process/01-brief.md` | Writing the brief | Planned |
 | `process/02-design.md` | The one-page design | Planned |
