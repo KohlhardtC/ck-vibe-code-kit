@@ -7,7 +7,7 @@ Each version says what changed and why. Projects record the version they follow 
 - Added `templates/AGENTS.template.md`, `templates/CLAUDE.template.md` and install steps in the README.
 - Each project's `AGENTS.md` now carries a copy of the rules instead of a pointer to the kit. Why: a pointer only works if the agent can open the kit, and cloud sessions and other tools often can't see files outside the project.
 - Templates are named `*.template.md` so tools don't load them as live instructions when working inside the kit.
-- Added "Choosing models and agents" and rules 15 and 16: a top model tier for planning, diagnosis and review, a fast tier for writing and testing code, and when to spawn subagents. Why: running everything on the top model at max effort made routine work slow.
+- Added "Choosing models and agents" and rules 15 and 16: a top model tier for planning, diagnosis and review, a fast tier for writing and testing code, a small tier for routine chores like git, and when to spawn subagents. Why: running everything on the top model at max effort made routine work slow.
 - Added this changelog.
 
 ## v0.1 (2026-10-30)
