@@ -2,6 +2,10 @@
 
 Each version says what changed and why. Projects record the version they follow in their `AGENTS.md`.
 
+## v0.3 (2026-10-30)
+
+- Added `process/00-existing-code.md`: snapshot and freeze the old project, decide refactor or rewrite, and sort everything carried over into measured facts, decisions and open questions (`docs/facts.md`, `docs/decisions.md`). Why: the balance-bot rewrite starts from a legacy project, and carrying its tuned values over as facts would bring its problems along. The sorting idea comes from the Critic review kept on the `critic-fixes` branch.
+
 ## v0.2 (2026-10-30)
 
 - Added `templates/AGENTS.template.md`, `templates/CLAUDE.template.md` and install steps in the README.
